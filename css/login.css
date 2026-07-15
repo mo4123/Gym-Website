@@ -1,0 +1,322 @@
+:root{
+  --charcoal: #14161A;
+  --steel: #2A2E35;
+  --lime: #C4F135;
+  --off-white: #F2F2F0;
+  --rust: #E2543E;
+  --steel-line: #3A3F48;
+}
+
+*{ box-sizing: border-box; margin:0; padding:0; }
+
+body{
+  font-family: 'Inter', sans-serif;
+  background: var(--off-white);
+  color: var(--charcoal);
+  min-height: 100vh;
+  display: flex;
+}
+
+.wrap{
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* LEFT PANEL — brand side */
+.brand{
+  flex: 1.1;
+  background: var(--charcoal);
+  color: var(--off-white);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 56px 56px;
+  overflow: hidden;
+}
+
+.brand::before{
+  /* repeating plate-stack motif, quiet in the background */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 30px,
+    rgba(242,242,240,0.035) 30px,
+    rgba(242,242,240,0.035) 33px
+  );
+  pointer-events: none;
+}
+
+.brand-mark{
+  position: relative;
+  z-index: 1;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--off-white);
+}
+
+.brand-mark .dot{
+  width: 10px;
+  height: 10px;
+  background: var(--lime);
+  border-radius: 50%;
+}
+
+.brand-hero{
+  position: relative;
+  z-index: 1;
+}
+
+.brand-hero h1{
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(40px, 5vw, 64px);
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+}
+
+.brand-hero h1 span{
+  color: var(--lime);
+}
+
+.brand-hero p{
+  margin-top: 22px;
+  max-width: 380px;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(242,242,240,0.65);
+}
+
+/* rep tally — the signature element: a scoreboard tick-count
+   standing in for "sets logged", reinforcing the gym's own vernacular */
+.tally{
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 28px;
+  padding-top: 36px;
+  border-top: 1px solid var(--steel-line);
+}
+
+.tally-item{ }
+
+.tally-num{
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 28px;
+  color: var(--lime);
+}
+
+.tally-label{
+  margin-top: 4px;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(242,242,240,0.5);
+}
+
+/* RIGHT PANEL — form side */
+.panel{
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+}
+
+.form-card{
+  width: 100%;
+  max-width: 380px;
+}
+
+.form-card h2{
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 26px;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.form-card > p{
+  margin-top: 8px;
+  font-size: 14px;
+  color: #6B6F76;
+}
+
+.form-card > p a{
+  color: var(--charcoal);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 2px solid var(--lime);
+}
+
+form{
+  margin-top: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.field{
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label{
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #4A4E56;
+}
+
+.field input{
+  font-family: 'Inter', sans-serif;
+  font-size: 15px;
+  padding: 13px 14px;
+  border: 2px solid #E1E1DD;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: var(--charcoal);
+  outline: none;
+  transition: border-color 0.15s ease;
+}
+
+.field input::placeholder{
+  color: #B4B4AE;
+}
+
+.field input:focus{
+  border-color: var(--charcoal);
+}
+
+.field input:focus-visible{
+  outline: 3px solid var(--lime);
+  outline-offset: 1px;
+}
+
+.field-error{
+  font-size: 12.5px;
+  color: var(--rust);
+  min-height: 16px;
+  display: none;
+}
+
+.field.invalid input{
+  border-color: var(--rust);
+}
+
+.field.invalid .field-error{
+  display: block;
+}
+
+.row-between{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+}
+
+.remember{
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #4A4E56;
+}
+
+.remember input{
+  width: 16px;
+  height: 16px;
+  accent-color: var(--charcoal);
+}
+
+.row-between a{
+  color: #4A4E56;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.row-between a:hover{
+  color: var(--charcoal);
+}
+
+button.submit{
+  margin-top: 6px;
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  padding: 15px;
+  border: none;
+  border-radius: 6px;
+  background: var(--charcoal);
+  color: var(--off-white);
+  cursor: pointer;
+  transition: transform 0.12s ease, background 0.15s ease;
+}
+
+button.submit:hover{
+  background: #24272D;
+}
+
+button.submit:active{
+  transform: scale(0.98);
+}
+
+button.submit:focus-visible{
+  outline: 3px solid var(--lime);
+  outline-offset: 2px;
+}
+
+.divider{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 26px 0;
+  color: #B4B4AE;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.divider::before, .divider::after{
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #E1E1DD;
+}
+
+.form-status{
+  margin-top: 18px;
+  font-size: 13.5px;
+  padding: 12px 14px;
+  border-radius: 6px;
+  display: none;
+}
+
+.form-status.success{
+  display: block;
+  background: rgba(196,241,53,0.18);
+  color: #4E5A0E;
+  border: 1px solid rgba(196,241,53,0.5);
+}
+
+@media (max-width: 860px){
+  .wrap{ flex-direction: column; }
+  .brand{ padding: 40px 32px; }
+  .tally{ display: none; }
+  .panel{ padding: 32px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+  * { transition: none !important; }
+}

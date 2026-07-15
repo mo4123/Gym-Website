@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iron & Row — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+
+<aside class="sidebar">
+  <a href="index.html" class="brand-mark"><span class="dot"></span>IRON &amp; ROW</a>
+
+  <nav class="nav">
+    <a href="dashboard.html" class="active">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+      Dashboard
+    </a>
+    <a href="classes.html">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Classes
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 15l4-5 4 3 5-7"/></svg>
+      Progress
+    </a>
+    <a href="#">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.34 1.87l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.7 1.7 0 00-1.87-.34 1.7 1.7 0 00-1 1.55V21a2 2 0 11-4 0v-.09A1.7 1.7 0 009 19.4a1.7 1.7 0 00-1.87.34l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.7 1.7 0 004.6 15a1.7 1.7 0 00-1.55-1H3a2 2 0 110-4h.09A1.7 1.7 0 004.6 9a1.7 1.7 0 00-.34-1.87l-.06-.06a2 2 0 112.83-2.83l.06.06A1.7 1.7 0 009 4.6a1.7 1.7 0 001-1.55V3a2 2 0 114 0v.09a1.7 1.7 0 001 1.55 1.7 1.7 0 001.87-.34l.06-.06a2 2 0 112.83 2.83l-.06.06A1.7 1.7 0 0019.4 9a1.7 1.7 0 001.55 1H21a2 2 0 110 4h-.09a1.7 1.7 0 00-1.55 1z"/></svg>
+      Settings
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="avatar">MA</div>
+    <div class="who">Mohan A.<span>Member since 2024</span></div>
+  </div>
+  <a href="index.html" style="margin-top:16px;font-size:12.5px;color:rgba(242,242,240,0.5);text-decoration:none;">← Back to site / Log out</a>
+</aside>
+
+<main class="main">
+  <div class="page-header">
+    <div>
+      <h1>Welcome back, Mohan</h1>
+      <p>Wednesday, July 15 — here's where things stand.</p>
+    </div>
+    <button class="book-btn">Book a class</button>
+  </div>
+
+  <!-- Streak strip -->
+  <section class="streak">
+    <div class="streak-info">
+      <div class="num">6</div>
+      <div class="label">Day streak</div>
+    </div>
+    <div class="streak-days">
+      <div class="streak-day done">M</div>
+      <div class="streak-day done">T</div>
+      <div class="streak-day done">W</div>
+      <div class="streak-day done">T</div>
+      <div class="streak-day done">F</div>
+      <div class="streak-day done">S</div>
+      <div class="streak-day today">S</div>
+    </div>
+  </section>
+
+  <!-- Stat cards -->
+  <section class="stats">
+    <div class="stat-card">
+      <div class="stat-num">12</div>
+      <div class="stat-label">Sessions this month</div>
+      <div class="stat-delta">↑ 3 vs last month</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">8.4h</div>
+      <div class="stat-label">Time trained</div>
+      <div class="stat-delta">↑ 1.2h vs last month</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">2,140</div>
+      <div class="stat-label">Calories logged</div>
+      <div class="stat-delta down">↓ 180 vs last month</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num">3</div>
+      <div class="stat-label">Classes booked</div>
+      <div class="stat-delta">Next: tomorrow, 6 AM</div>
+    </div>
+  </section>
+
+  <!-- Two column: upcoming classes + activity -->
+  <section class="content">
+    <div class="panel-card">
+      <h2>Upcoming classes</h2>
+      <div class="class-list">
+        <div class="class-row">
+          <div class="class-time">6:00<span>AM</span></div>
+          <div class="class-info">
+            <div class="name">Strength Circuit</div>
+            <div class="meta">Coach Priya · Studio A</div>
+          </div>
+          <div class="class-tag">Booked</div>
+        </div>
+        <div class="class-row">
+          <div class="class-time">5:30<span>PM</span></div>
+          <div class="class-info">
+            <div class="name">Row & Row</div>
+            <div class="meta">Coach Dev · Studio B</div>
+          </div>
+          <div class="class-tag">Booked</div>
+        </div>
+        <div class="class-row">
+          <div class="class-time">7:00<span>AM</span></div>
+          <div class="class-info">
+            <div class="name">Mobility & Recovery</div>
+            <div class="meta">Coach Priya · Studio A</div>
+          </div>
+          <div class="class-tag full">Full</div>
+        </div>
+        <div class="class-row">
+          <div class="class-time">6:15<span>PM</span></div>
+          <div class="class-info">
+            <div class="name">HIIT Conditioning</div>
+            <div class="meta">Coach Arjun · Studio C</div>
+          </div>
+          <div class="class-tag">Booked</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel-card">
+      <h2>Recent activity</h2>
+      <div class="activity-list">
+        <div class="activity-item">
+          <div class="activity-dot"></div>
+          <div>
+            <div class="activity-text">Logged <b>Strength Circuit</b> — 52 min</div>
+            <div class="activity-time">Today, 6:48 AM</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot"></div>
+          <div>
+            <div class="activity-text">Booked <b>HIIT Conditioning</b> for Fri</div>
+            <div class="activity-time">Yesterday, 8:12 PM</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot"></div>
+          <div>
+            <div class="activity-text">Hit a new PB on <b>deadlift</b> — 100kg</div>
+            <div class="activity-time">Mon, 6:30 AM</div>
+          </div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot"></div>
+          <div>
+            <div class="activity-text">Logged <b>Row & Row</b> — 45 min</div>
+            <div class="activity-time">Sun, 5:40 PM</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+</body>
+</html>

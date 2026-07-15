@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iron & Row — Sign In</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/login.css">
+</head>
+<body>
+
+<div class="wrap">
+  <section class="brand">
+    <a href="index.html" class="brand-mark"><span class="dot"></span>IRON &amp; ROW</a>
+
+    <div class="brand-hero">
+      <h1>Show up.<br>Log it.<br><span>Repeat.</span></h1>
+      <p>Book classes, track your sessions, and keep your streak alive. Sign in to pick up where you left off.</p>
+    </div>
+
+    <div class="tally">
+      <div class="tally-item">
+        <div class="tally-num">04</div>
+        <div class="tally-label">Locations</div>
+      </div>
+      <div class="tally-item">
+        <div class="tally-num">05:30</div>
+        <div class="tally-label">First class</div>
+      </div>
+      <div class="tally-item">
+        <div class="tally-num">24/7</div>
+        <div class="tally-label">Access</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div class="form-card">
+      <h2>Sign in</h2>
+      <p>New here? <a href="pricing.html">Create an account</a></p>
+
+      <form id="loginForm" novalidate>
+        <div class="field" id="emailField">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email">
+          <span class="field-error" id="emailError">Enter a valid email address.</span>
+        </div>
+
+        <div class="field" id="passwordField">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" placeholder="Enter your password" autocomplete="current-password">
+          <span class="field-error" id="passwordError">Password must be at least 6 characters.</span>
+        </div>
+
+        <div class="row-between">
+          <label class="remember">
+            <input type="checkbox" name="remember">
+            Keep me signed in
+          </label>
+          <a href="contact.html">Forgot password?</a>
+        </div>
+
+        <button type="submit" class="submit">Sign in</button>
+
+        <div class="form-status" id="formStatus">You're in. Redirecting to your dashboard…</div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<script>
+  const form = document.getElementById('loginForm');
+  const emailField = document.getElementById('emailField');
+  const passwordField = document.getElementById('passwordField');
+  const emailInput = document.getElementById('email');
+  const passwordInput = document.getElementById('password');
+  const status = document.getElementById('formStatus');
+
+  function isValidEmail(value){
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+  }
+
+  function validateField(field, input, condition){
+    if (condition) {
+      field.classList.remove('invalid');
+    } else {
+      field.classList.add('invalid');
+    }
+    return condition;
+  }
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    status.classList.remove('success');
+
+    const emailOk = validateField(emailField, emailInput, isValidEmail(emailInput.value.trim()));
+    const passwordOk = validateField(passwordField, passwordInput, passwordInput.value.length >= 6);
+
+    if (emailOk && passwordOk) {
+      // Wire this up to your real auth endpoint
+      status.classList.add('success');
+      setTimeout(() => { window.location.href = 'dashboard.html'; }, 900);
+    }
+  });
+
+  [emailInput, passwordInput].forEach(input => {
+    input.addEventListener('input', () => {
+      input.closest('.field').classList.remove('invalid');
+    });
+  });
+</script>
+
+</body>
+</html>

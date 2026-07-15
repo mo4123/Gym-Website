@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — Iron & Row</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/contact.css">
+</head>
+<body>
+
+<nav class="site-nav">
+  <div class="container">
+    <a href="index.html" class="brand-mark"><span class="dot"></span>IRON &amp; ROW</a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="classes.html">Classes</a></li>
+      <li><a href="pricing.html">Pricing</a></li>
+      <li><a href="contact.html" class="active">Contact</a></li>
+    </ul>
+    <div class="nav-cta">
+      <a href="login.html" class="signin">Sign in</a>
+      <a href="pricing.html" class="btn btn-primary">Join now</a>
+    </div>
+  </div>
+</nav>
+
+<header class="page-hero">
+  <div class="container">
+    <div class="eyebrow">Get in touch</div>
+    <h1>Come see a studio</h1>
+    <p>Questions about membership, a class, or just want to drop by? Send a note or find your nearest location below.</p>
+  </div>
+</header>
+
+<div class="container">
+  <section class="contact-wrap">
+    <form class="contact-form" id="contactForm" novalidate>
+      <div class="field">
+        <label for="name">Full name</label>
+        <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="phone">Phone (optional)</label>
+        <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="What can we help with?" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-dark">Send message</button>
+      <div class="form-status" id="formStatus">Thanks — we'll get back to you within a day.</div>
+    </form>
+
+    <div class="locations">
+      <div class="location-card">
+        <h4>T. Nagar</h4>
+        <p>12 Usman Road, T. Nagar, Chennai 600017</p>
+        <div class="hours">Mon–Sat, 5:30 AM – 9:00 PM</div>
+      </div>
+      <div class="location-card">
+        <h4>Anna Nagar</h4>
+        <p>2nd Avenue, Anna Nagar West, Chennai 600040</p>
+        <div class="hours">Mon–Sat, 5:30 AM – 9:00 PM</div>
+      </div>
+      <div class="location-card">
+        <h4>Velachery</h4>
+        <p>100 Feet Road, Velachery, Chennai 600042</p>
+        <div class="hours">Mon–Sat, 6:00 AM – 8:30 PM</div>
+      </div>
+      <div class="location-card">
+        <h4>Email &amp; phone</h4>
+        <p>hello@ironandrow.fit<br>+91 44 4567 8900</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-top">
+      <div>
+        <a href="index.html" class="brand-mark"><span class="dot"></span>IRON &amp; ROW</a>
+        <p>Strength and conditioning studios across Chennai. Coached programming, real accountability.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Studio</h4>
+        <ul>
+          <li><a href="classes.html">Classes</a></li>
+          <li><a href="pricing.html">Pricing</a></li>
+          <li><a href="contact.html">Locations</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="login.html">Sign in</a></li>
+          <li><a href="dashboard.html">Dashboard</a></li>
+          <li><a href="pricing.html">Membership</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="contact.html">Get in touch</a></li>
+          <li><a href="mailto:hello@ironandrow.fit">hello@ironandrow.fit</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Iron & Row. All rights reserved.</span>
+      <span>Chennai, India</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    if (form.checkValidity()) {
+      status.classList.add('success');
+      form.reset();
+    }
+  });
+</script>
+
+</body>
+</html>
